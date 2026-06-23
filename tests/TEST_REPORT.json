@@ -1,0 +1,117 @@
+[
+  {
+    "test": "T1: Browser opens and connects to Chrome",
+    "passed": true,
+    "steps": [
+      "initialize_browser()",
+      "Verify page object exists",
+      "take_screenshot"
+    ],
+    "expected": "Chrome launches/connects; blank or initial page visible",
+    "actual": "Browser connected. URL: about:blank",
+    "screenshot": "tests\\screenshots\\01_browser_init.png",
+    "error": "",
+    "timestamp": "2026-06-23T14:03:46.004937"
+  },
+  {
+    "test": "T2: Navigate to URL (example.com)",
+    "passed": true,
+    "steps": [
+      "navigate_to_url('https://example.com')",
+      "take_screenshot",
+      "verify URL"
+    ],
+    "expected": "Page shows Example Domain with heading and paragraph",
+    "actual": "URL=https://example.com/, nav_result=Navigated to https://example.com \u2014 current page: https://example.com/",
+    "screenshot": "tests\\screenshots\\02_navigation_example_com.png",
+    "error": "",
+    "timestamp": "2026-06-23T14:03:49.887991"
+  },
+  {
+    "test": "T3: Scroll down reveals more content",
+    "passed": true,
+    "steps": [
+      "navigate to tall page",
+      "scroll down",
+      "verify scroll position changed"
+    ],
+    "expected": "Page scrolls down; different content visible than at top",
+    "actual": "scrollY before=0, after=606",
+    "screenshot": "tests\\screenshots\\03_scroll_down.png",
+    "error": "",
+    "timestamp": "2026-06-23T14:03:58.914734"
+  },
+  {
+    "test": "T4: take_screenshot saves file",
+    "passed": true,
+    "steps": [
+      "take_screenshot('test_capture.png')"
+    ],
+    "expected": "PNG file saved under screenshots/",
+    "actual": "Screenshot saved to D:\\Asmit\\nn-proj\\screenshots\\test_capture.png",
+    "screenshot": "screenshots\\test_capture.png",
+    "error": "",
+    "timestamp": "2026-06-23T14:03:59.796960"
+  },
+  {
+    "test": "T5: Direct form fill (Name + Description)",
+    "passed": false,
+    "steps": [
+      "navigate to shadcn form page",
+      "scroll down twice",
+      "analyze_page to find inputs",
+      "click_on_screen + send_keys for Name and Description",
+      "screenshot"
+    ],
+    "expected": "Name shows 'E2E Test User' and Description shows test text in form fields",
+    "actual": "Found name_el=False, desc_el=False, values=['on', 'on', 'on', 'starter', 'pro', 'enterprise', 'on', 'basic', 'pro', 'on', 'on', 'on', 'on']",
+    "screenshot": "tests\\screenshots\\05_form_fill_direct.png",
+    "error": "",
+    "timestamp": "2026-06-23T14:04:10.919459"
+  },
+  {
+    "test": "T6: Agent Google search for 'Python programming'",
+    "passed": false,
+    "steps": [
+      "create_agent()",
+      "invoke('Go to Google, search for 'Python programming', and open the first search result....')",
+      "take screenshot",
+      "visual verify"
+    ],
+    "expected": "Agent completes task",
+    "actual": "Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  -   - waiting for fonts to load...\n  -   - fonts loaded\n",
+    "screenshot": "",
+    "error": "Traceback (most recent call last):\n  File \"D:\\Asmit\\nn-proj\\tests\\e2e_test_runner.py\", line 214, in run_agent_test\n    page.screenshot(path=str(shot), full_page=False)\n  File \"D:\\Asmit\\nn-proj\\.venv\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 9785, in screenshot\n    self._sync(\n  File \"D:\\Asmit\\nn-proj\\.venv\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"D:\\Asmit\\nn-proj\\.venv\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 795, in screenshot\n    encoded_binary = await self._channel.send(\"screenshot\", params)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Asmit\\nn-proj\\.venv\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 61, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Asmit\\nn-proj\\.venv\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 528, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  -   - waiting for fonts to load...\n  -   - fonts loaded\n\n",
+    "timestamp": "2026-06-23T14:07:30.553392"
+  },
+  {
+    "test": "T7: Agent YouTube video search",
+    "passed": false,
+    "steps": [
+      "create_agent()",
+      "invoke('Go to YouTube, search for 'lofi hip hop', and open the first video....')",
+      "take screenshot",
+      "visual verify"
+    ],
+    "expected": "YouTube watch or results page with video content.",
+    "actual": "url=about:blank, title=, output=Error calling Gemini: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+    "screenshot": "tests\\screenshots\\07_agent_youtube.png",
+    "error": "",
+    "timestamp": "2026-06-23T14:10:12.819130"
+  },
+  {
+    "test": "T8: Agent form fill (shadcn)",
+    "passed": false,
+    "steps": [
+      "create_agent()",
+      "invoke('Navigate to https://ui.shadcn.com/docs/forms/react-hook-form, scroll to the demo...')",
+      "take screenshot",
+      "visual verify"
+    ],
+    "expected": "Shadcn form fields contain agent-filled values.",
+    "actual": "values=[], output=Error calling Gemini: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+    "screenshot": "tests\\screenshots\\08_agent_form_fill.png",
+    "error": "",
+    "timestamp": "2026-06-23T14:13:04.069700"
+  }
+]
